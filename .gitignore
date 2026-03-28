@@ -1,0 +1,6 @@
+.DS_Store
+*.gch
+build/
+install/
+log/
+__pycache__/
