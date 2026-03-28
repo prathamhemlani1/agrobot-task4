@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>scan_matching_skeleton</name>
+  <version>0.0.1</version>
+  <description>ICP scan matching for Agrobot Task 4 localisation</description>
+  <maintainer email="you@ubc.ca">Pratham</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>tf2</depend>
+  <depend>tf2_ros</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

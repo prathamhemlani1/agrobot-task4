@@ -1,0 +1,44 @@
+# task4_field.yaml
+# FRE 2026 Task 4 field configuration.
+#
+# Replace these with actual corner flag measurements (in metres,
+# in the map frame). Order corners counter-clockwise.
+# The field is ~60-70 m^2, irregular, no right angles.
+#
+# Example: a rough pentagon about 8m x 8m (~64 m^2)
+
+coverage_path_generator:
+  ros__parameters:
+    # Corner flag coordinates (CCW order)
+    field_corners_x: [0.0, 8.0, 9.5, 6.0, 1.0]
+    field_corners_y: [0.0, 0.5, 5.0, 8.5, 7.0]
+
+    # Swath width: robot working width
+    # Task 4 spec says "working width of 0.75 m"
+    swath_width: 0.75
+
+    # Margin from field edge (Task 4: no markers within 0.5m of edge)
+    margin: 0.5
+
+    # Waypoint spacing along each sweep line
+    waypoint_spacing: 0.1
+
+    # Sweep direction angle (degrees). 0 = sweep lines parallel to x-axis.
+    # Optimize by aligning with the longest axis of the field to minimize turns.
+    sweep_angle: 0.0
+
+pure_pursuit_node:
+  ros__parameters:
+    # Lookahead distance (m). Larger = smoother but cuts corners.
+    # At 0.5 m/s, 0.5 m lookahead gives ~1 sec preview.
+    lookahead_distance: 0.5
+
+    # Linear speed (m/s). Task 4 budgets 3 min at 0.5 m/s over 60-70 m^2.
+    linear_speed: 0.3
+
+    # Goal tolerance: how close to a waypoint before marking it reached.
+    # Task 4 gives +2 pts within 15 cm, so 0.15 m is the scoring threshold.
+    goal_tolerance: 0.15
+
+    # Max angular velocity (rad/s). Limits how sharply the robot can turn.
+    max_angular_vel: 1.0
